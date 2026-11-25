@@ -1,0 +1,7 @@
+{
+  "general": {"name":"행정안전부 일반음식점","type":"license","group":"일반음식점","slug":"general_restaurants","page":"https://www.data.go.kr/data/15045016/fileData.do","crs":5174},
+  "cafe": {"name":"행정안전부 휴게음식점","type":"license","group":"휴게음식점","slug":"rest_cafes","page":"https://www.data.go.kr/data/15006730/fileData.do","crs":5174},
+  "bakery": {"name":"행정안전부 제과점영업","type":"license","group":"제과점","slug":"bakeries","crs":5174,"page":"https://www.data.go.kr/data/15155672/standard.do"},
+  "broker": {"name":"경기도 부동산중개업 사무소","type":"license","group":"부동산중개업","page":"https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=ZEQJ2E0QZGFYG1IS7LVU23076487&infSeq=1"},
+  "stores": {"name":"소상공인시장진흥공단 상가정보","type":"store","page":"https://www.data.go.kr/data/15083033/fileData.do","crs":4326}
+}

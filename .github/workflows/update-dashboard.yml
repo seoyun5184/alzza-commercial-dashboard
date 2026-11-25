@@ -1,0 +1,54 @@
+name: Refresh and deploy ALZZA dashboard
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Refresh sources or publish the verified docs snapshot"
+        type: choice
+        default: refresh
+        options: [refresh, snapshot]
+  schedule:
+    - cron: '0 23 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: alzza-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: ${{ vars.ALZZA_PUBLISH_APPROVED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - if: ${{ inputs.release != 'snapshot' }}
+        run: pip install -r requirements.txt
+      - name: Restore approved boundary
+        if: ${{ inputs.release != 'snapshot' }}
+        run: |
+          if [ -f docs/data/pyeongtaek.geojson ]; then
+            mkdir -p data/boundaries
+            cp docs/data/pyeongtaek.geojson data/boundaries/pyeongtaek.geojson
+          fi
+      - name: Collect, build, and validate
+        if: ${{ inputs.release != 'snapshot' }}
+        env:
+          SBIZ_API_KEY: ${{ secrets.SBIZ_API_KEY }}
+          LOCALDATA_API_KEY: ${{ secrets.LOCALDATA_API_KEY }}
+        run: python main.py all --strict
+      - run: python tests/verify_publish.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
+        id: deploy

@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+data/raw/
+data/history/
+data/processed/
+data/boundaries/
+output/
+logs/
+private/
+build/
+dist/
+*.spec
+*.exe
+alzza.html
+!docs/alzza.html

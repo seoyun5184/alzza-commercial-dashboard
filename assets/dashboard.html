@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="평택시 공식 인허가 자료 기반 업종·법정동·입지 분석">
+<title>평택시 상권 빅데이터 분석 | ALZZA AI</title>
+<style>{{CSS}}</style>
+{{VENDORS}}
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><a href="#overview" class="brand"><span class="brandmark" aria-hidden="true">A</span><span>ALZZA AI<small>상권 빅데이터 분석 플랫폼</small></span></a><span class="top-label">경기도 평택시</span></div></header>
+<nav aria-label="대시보드 메뉴"><div class="wrap nav"><a href="#overview">종합현황</a><a href="#regions">지역별 상권</a><a href="#industry">업종별 분석</a><a href="#events">개업·폐업</a><a href="#maps">상권지도</a><a href="#radius">반경분석</a><a href="#search">사업장 검색</a><a href="#quality">품질·다운로드</a></div></nav>
+<main class="wrap">
+<section id="overview" class="hero"><div><p class="eyebrow">ALZZA AI COMMERCIAL DISTRICT ANALYTICS</p><h1>평택시 상권 빅데이터 분석</h1><p>공식 인허가 자료로 보는 법정 읍면동별 영업 현황과 개업·폐업 추이</p></div><dl id="metadata"></dl></section>
+<section class="panel filter"><div class="section-title"><h2>분석 조건</h2><label>분석 자료 <select id="dataset"><option value="main">인허가·등록 현황</option></select></label><button id="reset" type="button" class="secondary">초기화</button></div>
+<div class="fields"><label>법정 읍면동<select id="district"><option value="">전체 지역</option></select></label><label>업종<select id="category"><option value="">전체 업종</option></select></label><label>영업상태<select id="status"><option value="">전체 상태</option></select></label><label>이벤트 기간<select id="period"><option value="12">최근 12개월</option><option value="36">최근 36개월</option><option value="0">수록 전체</option></select></label><label>사업장명<input id="name" type="search" placeholder="상호 입력"></label><label>도로명·지번주소<input id="address" type="search" placeholder="예: 비전2로 317"></label></div>
+<p class="note">이벤트 기간은 신규 인허가·폐업 통계에 적용됩니다. 현재 영업 현황은 수록 자료의 최신 상태를 집계합니다.</p></section>
+<div id="kpis" class="kpis" aria-live="polite"></div>
+<section id="regions"><div class="section-title"><h2>지역별 상권</h2><label class="inline"><input id="all-ranks" type="checkbox"> 전체 순위</label></div>
+<div class="grid"><article class="panel"><h3>법정 읍면동별 사업장 순위</h3><div class="chart" id="rank"></div></article><article class="panel"><h3>법정 읍면동별 업종 구성</h3><div class="chart" id="stack"></div></article></div></section>
+<section id="industry"><div class="section-title"><h2>업종별 분석</h2></div><div class="grid">
+<article class="panel"><h3>업종별 구성비</h3><div class="chart" id="donut"></div></article>
+<article class="panel"><h3>업종별 세부 구성</h3><div class="chart" id="tree"></div></article>
+<article class="panel full"><div class="section-title"><h3>법정 읍면동별 업종 밀집도</h3><select id="density" aria-label="밀집도 단위"><option value="count">사업장 수 (건)</option><option value="area">면적당 (건/km²)</option></select></div><p id="heat-note" class="note"></p><div class="chart" id="heat"></div></article>
+<article class="panel full"><h3>인구 및 아파트 세대수 대비 사업장 수</h3><p class="note">동일 기준의 법정 읍면동 분모 자료 미확보</p></article>
+</div></section>
+<section id="events"><div class="section-title"><h2>개업·폐업</h2></div><div class="grid"><article class="panel"><h3>월별 신규 인허가·폐업</h3><p id="event-period" class="note"></p><div class="chart" id="trend"></div><p id="comparison" class="note"></p></article><article class="panel"><h3>지역별 인허가 순증감</h3><div class="chart" id="net"></div></article></div><p class="note">순증감은 기록된 인허가일 기준 신규 건수에서 폐업일이 기록된 건수를 뺀 값입니다. 인허가 건수만으로 매출이나 상권의 성장·쇠퇴를 판단할 수 없습니다.</p></section>
+<section id="maps"><div class="section-title"><h2>인터랙티브 상권지도</h2></div><article class="panel map-panel"><div class="map-controls"><label>경계 색상<select id="mapmetric"><option value="total">사업장 수</option><option value="general">일반음식점</option><option value="coffee">카페·커피숍</option><option value="broker">부동산중개업</option><option value="density">면적당 밀집도</option></select></label><label>지도 레이어<select id="mapmode"><option value="both">경계 및 사업장</option><option value="boundary">경계</option><option value="points">사업장</option></select></label><span id="maplegend" class="note"></span></div><div id="map" aria-label="평택시 상권지도"></div><p class="note">아래 반경 분석의 중심으로 지정하려면 지도를 클릭하세요. 기본 지도는 온라인으로 불러오며, 경계와 사업장 위치는 HTML에 포함됩니다.</p></article></section>
+<section id="radius"><div class="section-title"><h2>반경별 입지분석</h2></div><article class="panel"><form id="radius-form" class="map-controls"><label>위도<input id="lat" type="number" step="any" min="33" max="39" required placeholder="36.99"></label><label>경도<input id="lon" type="number" step="any" min="124" max="132" required placeholder="127.11"></label><label>거리<select id="meters"><option value="300">300m</option><option value="500">500m</option><option value="1000">1km</option></select></label><button class="primary">반경 계산</button></form><div id="radius-result" aria-live="polite" class="note">좌표를 입력하거나 위 지도에서 위치를 선택하세요.</div></article></section>
+<section id="search"><div class="section-title"><h2>사업장 검색</h2><button type="button" class="primary" id="download">필터 결과 CSV</button></div><article class="panel"><div class="section-title"><p id="result-count"></p><label>정렬 <select id="sort"><option value="name">사업장명</option><option value="opened">최근 인허가일</option><option value="closed">최근 폐업일</option></select></label></div><div class="table"><table><thead><tr><th>사업장</th><th>법정 읍면동</th><th>업종</th><th>상태</th><th>인허가일</th><th>폐업일</th><th>지도</th></tr></thead><tbody id="results"></tbody></table></div><div class="pager"><button id="prev" class="secondary">이전</button><span id="page-number"></span><button id="next" class="secondary">다음</button></div></article></section>
+<section id="quality"><div class="section-title"><h2>데이터 품질 및 출처</h2><button id="download-summary" class="secondary">지역별 집계 CSV</button></div><article class="panel" id="quality-body"></article></section>
+</main>
+<footer><div class="wrap"><strong>평택소사벌 알짜공인중개사사무소</strong><p>대표 박서윤 · 등록번호 41220-2025-00041 · 문의 <a href="tel:0316541118">031-654-1118</a></p><p>경기도 평택시 비전2로 317 반도2단지상가 222-101호 · <a href="https://blog.naver.com/seoyun_real">네이버 블로그</a></p><p>공공데이터와 AI로 분석하는 평택 부동산의 가치</p><small>© ALZZA AI Real Estate Analytics</small></div></footer>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>{{PLOTLY}}</script>
+<script>{{JS}}</script>
+</body></html>
